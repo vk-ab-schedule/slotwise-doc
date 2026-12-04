@@ -38,11 +38,11 @@ flowchart BT
 | `solver-greedy` | Жадный солвер | `domain-model` |
 | `solver-cpsat` | Модель CP-SAT, предпроверки на её основе, объяснение невыполнимости | `domain-model`, OR-Tools |
 | `solver-timefold` | Солвер на Timefold | `domain-model`, Timefold |
-| `datagen` | Генератор синтетических наборов по seed: и `Problem` для экспериментов, и JSON данных вуза для демо | `domain-model` |
-| `experiments` | Консольная программа: сетка прогонов, CSV | солверы, `datagen` |
+| `datagen` | Генератор синтетических наборов по seed (`Problem` и JSON данных вуза для демо) и адаптеры внешних бенчмарков (ITC 2007, TDT) | `domain-model` |
+| `experiments` | Консольная программа: сетка прогонов на синтетике и внешних бенчмарках, CSV | солверы, `datagen` |
 | `app` | Spring Boot приложение | всё, кроме `experiments` |
 
-Модули заводятся по мере работ: сейчас есть `domain-model`, `solver-greedy`, `solver-cpsat`, `datagen` и `app`; `solver-timefold` и `experiments` появятся в спринтах 2–3.
+Модули заводятся по мере работ: сейчас есть `domain-model`, `solver-greedy`, `solver-cpsat`, `datagen` и `app`; `solver-timefold` и `experiments` появятся в спринте 3.
 
 ### Две модели данных
 
@@ -183,10 +183,9 @@ flowchart BT
 Тесты идут слоями:
 
 - **Юнит-тесты** (JUnit, Mockito) — у каждого блока, пишет автор блока.
-- **Интеграционные** — API с настоящей PostgreSQL в Testcontainers.
-- **Контрактные** — контроллеры отдают ровно то, что в OpenAPI.
+- **Интеграционные** — API с настоящей PostgreSQL в Testcontainers (включая проверку сгенерированного OpenAPI-контракта и сквозной цикл API).
 - **E2E** — сквозной сценарий организатора в браузере.
-- **Нагрузочные** — нагрузка на API и массовые отмены для перестроения.
+- **Нагрузочные** — нагрузка на API (Gatling) и массовые отмены для перестроения.
 
 Каждый солвер в CI прогоняется валидатором на наборах S и M.
 
